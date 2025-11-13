@@ -25,9 +25,8 @@ $("#perm").textContent = Notification.permission;
 // Registramos el Service Worker que manejará las notificaciones en segundo plano
 let swReg;
 if ('serviceWorker' in navigator) {
-  swReg = await navigator.serviceWorker.register('/PWA-notificacionespush/firebase-messaging-sw.js');
+  swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
   console.log('SW registrado:', swReg.scope);
-  log(`SW registrado: ${swReg.scope}`);
 }
 
 // Verificamos si el navegador soporta FCM
@@ -75,17 +74,8 @@ async function requestPermissionAndGetToken() {
 if (messaging) {
   onMessage(messaging, (payload) => {
     log("Mensaje en primer plano:\n" + JSON.stringify(payload, null, 2));
-
-    // Mostrar notificación manualmente
-    if (Notification.permission === "granted" && payload.notification) {
-      new Notification(payload.notification.title, {
-        body: payload.notification.body,
-        icon: '/PWA-notificacionespush/icons/icon-192.png'
-      });
-    }
   });
 }
-
 
 // Vinculamos la función al botón de permiso
 $("#btn-permission").addEventListener("click", requestPermissionAndGetToken);

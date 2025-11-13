@@ -1,8 +1,8 @@
-// Importamos Firebase desde CDN
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+// Importamos las versiones compat de Firebase para SW
+importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 
-// Configuración de Firebase (igual que app.js)
+// Configuración igual que en app.js
 firebase.initializeApp({
   apiKey: "AIzaSyBFx9_LEpxIJVX7zXo5QSqh8G5osWdP7HM",
   authDomain: "pwa-10b-i20213tn012.firebaseapp.com",
@@ -14,21 +14,18 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
-// Escucha mensajes en segundo plano
+// Evento cuando llega un mensaje en segundo plano
 messaging.onBackgroundMessage((payload) => {
-  console.log('[SW] Mensaje en segundo plano:', payload);
-
-  const notificationTitle = payload.notification?.title || "Notificación";
-  const notificationOptions = {
+  const title = payload.notification?.title || "Notificación";
+  const options = {
     body: payload.notification?.body || "",
-    icon: '/PWA-notificacionespush/icons/icon-192.png'
+    icon: "./icons/icon-192.png"
   };
-
-  self.registration.showNotification(notificationTitle, notificationOptions);
+  self.registration.showNotification(title, options);
 });
 
-// Maneja clic en notificación
-self.addEventListener('notificationclick', event => {
+// Manejar clics en la notificación
+self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil(clients.openWindow('/'));
 });

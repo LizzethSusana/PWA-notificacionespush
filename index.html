@@ -1,22 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="/PWA-notificacionespush/manifest.webmanifest">
-  <title>PWA con FCM</title>
-</head>
-<body>
-  <h1>Notificaciones Push con Firebase</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/PWA-notificacionespush/manifest.webmanifest" />
+    <title>PWA con FCM</title>
+  </head>
+  <body>
+    <h1>Notificaciones Push con Firebase (PWA)</h1>
+    <ol>
+      <li>Da clic en <strong>Habilitar notificaciones</strong>.</li>
+      <li>Copia el <strong>token</strong> para usarlo en Firebase Console.</li>
+    </ol>
 
-  <button id="btn-permission">Habilitar notificaciones</button>
-  
-  <p>Estado del permiso: <span id="perm">—</span></p>
-  <p>Token:</p>
-  <pre id="token">—</pre>
-  <p>Logs:</p>
-  <pre id="log">—</pre>
+    <button id="btn-permission">Habilitar notificaciones</button>
+    <p><strong>Estado permiso:</strong> <span id="perm">desconocido</span></p>
+    <h3>Token (cópialo para pruebas):</h3>
+    <pre id="token">—</pre>
 
-  <script type="module" src="/PWA-notificacionespush/app.js"></script>
-</body>
+    <h3>Mensajes en primer plano:</h3>
+    <pre id="log">—</pre>
+
+    <script type="module" src="/PWA-notificacionespush/app.js"></script>
+  </body>
 </html>
